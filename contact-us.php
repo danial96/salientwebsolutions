@@ -81,6 +81,8 @@
 			<div class="contact-form"> 
 
                 <form action="sendmail.php" method="post" class="banner-form-val" id="contactform">
+                   <!-- Honeypot field - bots fill this, humans don't see it -->
+                   <input type="text" name="website_url" style="display:none !important; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off" value="">
 
                    <?php
 

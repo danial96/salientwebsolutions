@@ -7,6 +7,8 @@
       </div>
       <div class="col-md-7 contact-form">
         <form action="sendmail.php" method="post" class="banner-form-val" id="contactform">
+           <!-- Honeypot - spam protection -->
+           <input type="text" name="website_url" style="display:none !important; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off" value="">
            <?php
                    $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
                 ?>

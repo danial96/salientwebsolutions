@@ -6440,6 +6440,8 @@
       <div class="col-md-7 contact-form">
 
         <form action="sendmail.php" method="POST" class="banner-form-val" id="contactform">
+           <!-- Honeypot - spam protection -->
+           <input type="text" name="website_url" style="display:none !important; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off" value="">
 
            <?php
 

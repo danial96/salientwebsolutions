@@ -165,6 +165,8 @@
 <p>Providing you the perfect solution for your business needs. Let's work together and unlock doors to success.</p>
 
     <form action="sendmail.php" method="post" class="validate-popupform">
+         <!-- Honeypot - spam protection -->
+         <input type="text" name="website_url" style="display:none !important; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off" value="">
 
          <?php
 
@@ -426,6 +428,8 @@
 <p>Providing you the perfect solution for your business needs. Let's work together and unlock doors to success.</p>
 
     <form action="sendmail.php" method="post" class="validate-popupform">
+         <!-- Honeypot - spam protection -->
+         <input type="text" name="website_url" style="display:none !important; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off" value="">
 
          <?php
 
@@ -666,6 +670,8 @@
     <p>Providing you the perfect solution for your business needs. Let's work together and unlock doors to success.</p>
 
     <form action="sendmail.php" method="post" class="validate-popupform">
+         <!-- Honeypot - spam protection -->
+         <input type="text" name="website_url" style="display:none !important; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off" value="">
 
          <?php
 
@@ -1161,6 +1167,8 @@
           <div class="ban-form">
 
             <form class="cmxform" id="bannerform"  method="POST" action="sendmail.php">
+                 <!-- Honeypot - spam protection -->
+                 <input type="text" name="website_url" style="display:none !important; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off" value="">
 
                  <?php
 

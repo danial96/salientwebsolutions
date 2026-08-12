@@ -190,6 +190,56 @@ function ip_info($ip = NULL, $purpose = "location", $deep_detect = TRUE) {
     return $output;
 }
 
+// ============================================================
+// SPAM PROTECTION - Multiple layers
+// ============================================================
+
+// 1. HONEYPOT CHECK - Bots fill hidden fields, humans don't
+if (!empty($_POST['website_url'])) {
+    exit; // Silent exit - bot detected
+}
+
+// 2. EMAIL DOMAIN BLACKLIST
+$email_input = strtolower(isset($_POST['email']) ? $_POST['email'] : '');
+$blocked_domains = [
+    '.site', '.xyz', '.top', '.click', '.loan', '.win', '.bid',
+    '.gq', '.cf', '.tk', '.ml', '.ga', 'bystriy', 'andy.site',
+    'tempmail', 'guerrillamail', 'mailinator', 'throwam', 'yopmail',
+    'trashmail', 'sharklasers', 'guerrillamailblock'
+];
+foreach ($blocked_domains as $domain) {
+    if (strpos($email_input, $domain) !== false) {
+        header("location:" . $_POST['locationURL'] . "?status=error");
+        exit;
+    }
+}
+
+// 3. NAME VALIDATION - Block bot-style names (numbers, underscores, random chars)
+$name_input = isset($_POST['name']) ? $_POST['name'] : '';
+if (preg_match('/[0-9_]{2,}/', $name_input) || strlen($name_input) > 60) {
+    header("location:" . $_POST['locationURL'] . "?status=error");
+    exit;
+}
+
+// 4. SPAM KEYWORD DETECTION in message
+$message_input = strtolower(isset($_POST['message']) ? $_POST['message'] : '');
+$spam_keywords = [
+    'casino', 'lalabet', 'betway', 'bet365', 'poker', 'slots', 'gambling',
+    'free spins', 'bonus', 'crypto', 'bitcoin', 'forex', 'trading signal',
+    'viagra', 'cialis', 'pharmacy', 'pill', 'weight loss', 'loan offer',
+    'click here', 'buy now', 'make money', 'work from home', 'earn $'
+];
+foreach ($spam_keywords as $keyword) {
+    if (strpos($message_input, $keyword) !== false) {
+        header("location:" . $_POST['locationURL'] . "?status=error");
+        exit;
+    }
+}
+
+// ============================================================
+// END SPAM PROTECTION
+// ============================================================
+
 $data='';
 
 $data='<table style="width:100%;" border="1">';
