@@ -1,0 +1,49 @@
+# WordPress
+wp-config.php
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backup-db/
+wp-content/advanced-cache.php
+wp-content/wp-cache-config.php
+
+# Environment & Sensitive files
+.env
+.env.local
+*.log
+error_log
+
+# XAMPP / Local dev
+/xampp/
+php.ini
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Node (if any)
+node_modules/
+npm-debug.log
+
+# Composer
+vendor/
+
+# Temp files
+*.tmp
+*.bak
+*.swp
+~*
+
+# Backup & FTP files
+*.zip
+*.rar
+.ftpquota
+artyom.txt
+push.bat

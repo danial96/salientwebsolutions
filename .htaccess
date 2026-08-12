@@ -1,0 +1,51 @@
+# Enable Rewrite Engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Specify the base directory
+    RewriteBase /
+
+    # Remove index.php from URLs
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>
+
+# Set the default file for the directory index
+DirectoryIndex index.php
+
+# Disable server signature
+ServerSignature Off
+
+# Set PHP configuration
+<IfModule mod_php7.c>
+    php_flag display_errors Off
+    php_flag register_globals Off
+    php_flag short_open_tag On
+    php_flag magic_quotes_gpc Off
+    php_flag session.auto_start Off
+    php_flag file_uploads On
+    php_flag upload_max_filesize 20M
+    php_flag max_execution_time 300
+    php_flag max_input_time 300
+</IfModule>
+
+# Set security headers
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+    Header always append X-Frame-Options SAMEORIGIN
+    Header set X-Content-Type-Options nosniff
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+</IfModule>
+
+# Prevent access to sensitive files
+<FilesMatch "(^\.|\.bak|\.config|\.sql|\.fla|\.psd|\.ini|\.log|\.sh|\.inc|\.swp|\.dist)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php81” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php81 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
