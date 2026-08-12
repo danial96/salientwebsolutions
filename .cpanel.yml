@@ -3,3 +3,4 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/salientwebsoluti/public_html/
     - /bin/cp -R %{HOME}/repositories/salientwebsolutions/. $DEPLOYPATH
+    - cd %{HOME}/repositories/salientwebsolutions && git log -1 --format="%H%n%s%n%ci%nmain" > $DEPLOYPATH/version.txt
